@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 高考俄语 · 听力精听</title>
+<style>
+  :root{
+    --bg:#f1eee7; --card:#fffefb; --ink:#1b2028; --muted:#79818f;
+    --line:#e5dfd2; --brand:#17566e; --brand2:#0f3f52;
+    --active:#fdf0cd; --ok:#137a4c; --bad:#c0392b; --grey:#f6f4ee;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman","Microsoft YaHei","微软雅黑",serif;
+    font-size:16px; line-height:1.7;
+  }
+  .top{
+    position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+    padding:12px 22px; background:rgba(255,254,251,.94); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{font-size:19px; font-weight:700; letter-spacing:.3px; color:var(--brand2)}
+  .brand small{font-weight:400; color:var(--muted); font-size:13px; margin-left:8px; letter-spacing:0}
+  .top .spacer{flex:1}
+  .top .pill{
+    font-size:12.5px; color:var(--muted); border:1px solid var(--line);
+    padding:3px 10px; border-radius:99px; background:#fff;
+  }
+  .top button{
+    font-family:inherit; font-size:13.5px; color:var(--brand); background:#fff;
+    border:1px solid var(--line); border-radius:9px; padding:6px 12px; cursor:pointer;
+  }
+  .top button:hover{background:var(--grey)}
+
+  .bar{position:sticky; top:var(--top,57px); z-index:35; background:rgba(255,254,251,.97); backdrop-filter:blur(8px);
+       border-bottom:1px solid var(--line); box-shadow:0 6px 18px -16px rgba(20,30,40,.5)}
+  .bar:empty{display:none}
+  .bar .inner{max-width:1180px; margin:0 auto; padding:9px 22px}
+  .bar .prow2{margin-top:7px}
+  @media(max-width:880px){ .bar .inner{padding:8px 12px} }
+
+  .layout{display:grid; grid-template-columns:236px minmax(0,1fr); gap:20px; max-width:1180px; margin:0 auto; padding:20px 22px 60px}
+  @media(max-width:880px){
+    .layout{grid-template-columns:1fr; padding:14px 12px 40px; gap:12px}
+    .side{position:static !important; max-height:none !important; display:flex; overflow-x:auto; gap:8px; padding:8px !important}
+    .side h4{display:none}
+    .side .navitem{width:auto; min-width:104px; flex:0 0 auto}
+  }
+
+  /* ---- 侧栏 ---- */
+  .side{
+    position:sticky; top:calc(var(--top,57px) + var(--barh,104px) + 10px); align-self:start;
+    max-height:calc(100vh - var(--top,57px) - var(--barh,104px) - 26px); overflow:auto;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px;
+    box-shadow:0 1px 2px rgba(30,30,20,.04);
+  }
+  .side h4{
+    margin:14px 6px 6px; font-size:12px; font-weight:600; color:var(--muted);
+    letter-spacing:1px;
+  }
+  .side h4:first-of-type{margin-top:4px}
+  .navitem{
+    display:flex; align-items:center; gap:9px; width:100%; text-align:left;
+    font-family:inherit; font-size:14px; color:var(--ink); background:transparent;
+    border:1px solid transparent; border-radius:10px; padding:8px 10px; cursor:pointer;
+  }
+  .navitem b{font-weight:600}
+  .navitem span{font-size:12px; color:var(--muted); margin-left:auto}
+  .navitem:hover{background:var(--grey)}
+  .navitem.on{background:#eaf1f4; border-color:#cfe0e6; color:var(--brand2)}
+  .navitem.on span{color:var(--brand)}
+  .navitem .dot{display:block;width:7px;height:7px;border-radius:99px;background:#ddd6c7;flex:0 0 auto;margin:0}
+  .navitem .dot.done{background:#8fbfa6}
+
+  /* ---- 主区 ---- */
+  .stage{min-width:0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 1px 3px rgba(30,30,20,.05)}
+  .card>.mhead{border-radius:15px 15px 0 0}
+  .mhead{display:flex; align-items:center; gap:10px; padding:16px 22px 12px; border-bottom:1px dashed var(--line); flex-wrap:wrap}
+  .tag{font-size:12px; color:#fff; background:var(--brand); padding:2px 9px; border-radius:6px; letter-spacing:.5px}
+  .mhead h2{margin:0; font-size:19px; font-weight:700; letter-spacing:.2px}
+  .mhead .hint{font-size:12.5px; color:var(--muted)}
+
+  /* 题目 */
+  .qwrap{display:block}
+  @media(min-width:1120px){
+    .qwrap.two{display:grid; grid-template-columns:1fr 1fr; column-gap:26px; align-items:start}
+    .qwrap.two .qbox{border-top:none !important}
+    .qwrap.one .exp{max-width:760px}
+  }
+  .qbox{padding:14px 22px 4px}
+  .qbox+.qbox{border-top:1px dashed var(--line)}
+  .qwrap{background:#fdfcf8; border-bottom:1px dashed var(--line)}
+  .qt{font-size:17.5px; line-height:1.7}
+  .qt b{color:var(--brand); margin-right:6px}
+  .opts{display:flex; flex-direction:column; gap:7px; margin:10px 0 4px}
+  .opt{
+    display:flex; align-items:baseline; gap:9px; width:100%; text-align:left;
+    font-family:inherit; font-size:16.5px; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:7px 12px; cursor:pointer; transition:.15s;
+  }
+  .opt i{font-style:normal; color:var(--muted); font-size:14px; min-width:14px}
+  .opt:hover{border-color:#cfd9dd; background:#fbfaf6}
+  .opt.ok{border-color:#9ed3b6; background:#edf8f1}
+  .opt.ok i{color:var(--ok)}
+  .opt.bad{border-color:#e8b4ae; background:#fbeeec}
+  .opt.bad i{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .qx{display:flex; align-items:center; gap:14px; margin:6px 0 12px; flex-wrap:wrap}
+  .lnk{font-family:inherit; font-size:13px; color:var(--brand); background:none; border:none; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+  .lnk:hover{color:var(--brand2)}
+  .verd{font-size:13px; font-weight:600}
+  .verd.ok{color:var(--ok)} .verd.bad{color:var(--bad)}
+  .exp{
+    margin:2px 0 14px; padding:11px 14px; background:var(--grey); border-left:3px solid #d8cfb9;
+    border-radius:0 9px 9px 0; font-size:14px; line-height:1.75; color:#3a4048;
+  }
+  .exp .zh{font-family:"Microsoft YaHei",sans-serif}
+
+  /* 播放器 */
+  .player{padding:0}
+  .prow{display:flex; align-items:center; gap:12px}
+  .playbtn{
+    flex:0 0 auto; width:46px; height:46px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--brand); color:#fff; font-size:16px; line-height:1; display:grid; place-items:center;
+    box-shadow:0 2px 6px rgba(23,86,110,.28);
+  }
+  .playbtn:hover{background:var(--brand2)}
+  .prog{position:relative; flex:1; height:26px; cursor:pointer; display:flex; align-items:center}
+  .prog .track{position:absolute; left:0; right:0; height:6px; background:#e8e2d5; border-radius:99px; overflow:hidden}
+  .prog .fill{height:100%; width:0; background:var(--brand); border-radius:99px}
+  .prog .tk{position:absolute; top:50%; width:1px; height:9px; background:#cfc6b5; transform:translateY(-50%)}
+  .time{flex:0 0 auto; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; min-width:86px; text-align:right}
+  .prow2{display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap}
+  .prow2 button{
+    font-family:inherit; font-size:13px; color:var(--ink); background:#fff; border:1px solid var(--line);
+    border-radius:8px; padding:5px 10px; cursor:pointer;
+  }
+  .prow2 button:hover{background:var(--grey)}
+  .chk{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:#40474f; cursor:pointer; padding:4px 8px; border:1px solid var(--line); border-radius:8px; background:#fff}
+  .chk input{accent-color:var(--brand); margin:0}
+  .chk.on{border-color:#9dc0cd; background:#eef5f8; color:var(--brand2)}
+  .rates{margin-left:auto; display:flex; gap:4px; align-items:center}
+  .rates em{font-style:normal; font-size:12px; color:var(--muted); margin-right:2px}
+  .rate{font-family:inherit; font-size:12.5px; padding:4px 8px; border:1px solid var(--line); background:#fff; border-radius:7px; cursor:pointer; color:#4b525b}
+  .rate.on{background:var(--brand); border-color:var(--brand); color:#fff}
+
+  /* 原文 */
+  .tb{display:flex; align-items:center; gap:8px; padding:11px 22px; border-bottom:1px dashed var(--line); flex-wrap:wrap; background:#fdfcf8}
+  .tb .ttl{font-size:13px; font-weight:700; color:var(--brand2); letter-spacing:.5px; margin-right:2px}
+  .tb .sw{
+    font-family:inherit; font-size:12.5px; color:#4b525b; background:#fff; border:1px solid var(--line);
+    border-radius:8px; padding:4px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  }
+  .tb .sw .k{width:26px;height:14px;border-radius:99px;background:#dcd5c6;position:relative;transition:.15s}
+  .tb .sw .k::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:99px;background:#fff;transition:.15s}
+  .tb .sw.on{color:var(--brand2); border-color:#9dc0cd; background:#eef5f8}
+  .tb .sw.on .k{background:var(--brand)}
+  .tb .sw.on .k::after{left:14px}
+  .tb .sep{width:1px; height:18px; background:var(--line); margin:0 3px}
+  .tb .cnt{font-size:12.5px; color:var(--muted); margin-left:auto}
+
+  .text{padding:8px 14px 20px}
+  .line{
+    position:relative; display:block; padding:8px 10px 8px 14px; border-radius:9px;
+    cursor:pointer; border-left:3px solid transparent; transition:background .12s;
+  }
+  .line:hover{background:#faf8f2}
+  .line.active{background:var(--active); border-left-color:#d9a441}
+  .line .sp{color:var(--brand); font-weight:700; font-size:15px; margin-right:5px; white-space:nowrap}
+  .line .ru{font-size:19.5px; line-height:1.95; letter-spacing:.1px; text-wrap:pretty}
+  .line .zh{display:block; font-family:"Microsoft YaHei",sans-serif; font-size:13.5px; color:#6c7684; margin-top:1px}
+  .line.mono .ru{font-size:19.5px}
+  .masked{padding:26px 22px; text-align:center; color:var(--muted); font-size:14px; background:repeating-linear-gradient(45deg,#fbf9f3,#fbf9f3 10px,#f7f4ec 10px,#f7f4ec 20px); border-radius:10px; margin:8px 6px}
+
+  .blk{display:inline-block; position:relative; cursor:pointer; vertical-align:baseline; padding:0 1px}
+  .blk i{display:block; height:0.92em; min-width:var(--w,3em); border-bottom:1.5px solid #a89e89; background:transparent}
+  .blk i:hover{background:#fdf0cd; border-bottom-color:#d9a441}
+  .bw{white-space:nowrap}
+  .blk b{display:none; color:var(--ok); font-weight:600}
+  .blk.on i{display:none}
+  .blk.on b{display:inline}
+  .blk.on{background:#ecf7f0; border-radius:3px}
+
+  .foot{max-width:1180px; margin:0 auto; padding:0 22px 40px; font-size:12.5px; color:var(--muted); line-height:1.8; font-family:"Microsoft YaHei",sans-serif}
+  .helpbox{max-width:700px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 26px; font-family:"Microsoft YaHei",sans-serif; font-size:14px; line-height:1.9}
+  .helpbox h3{margin:0 0 10px; font-family:"Times New Roman","Microsoft YaHei",serif; font-size:18px; color:var(--brand2)}
+  .helpbox ul{margin:6px 0 0; padding-left:20px}
+  .helpbox li{margin:4px 0}
+  #helpWrap{position:fixed; inset:0; background:rgba(24,28,32,.42); display:none; place-items:center; z-index:80; padding:20px}
+  #helpWrap.on{display:grid}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">2026 高考俄语 · 听力精听<small>20 题 / 10 段材料</small></div>
+  <div class="spacer"></div>
+  <div class="pill" id="progPill">已完成 0 / 20</div>
+  <button id="helpBtn">使用说明</button>
+</header>
+
+<div class="bar" id="bar"></div>
+
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main class="stage" id="stage"></main>
+</div>
+
+<p class="foot">
+  音频：2026 年普通高等学校招生全国统一考试俄语听力原录音，按材料切分为 10 段（每段仅保留第一遍朗读，便于反复精听）。<br>
+  原文：以官方听力原文核对，按录音实际读法分句；重音标记仅用于学习朗读，可用上方「重音」按钮隐藏。
+</p>
+
+<div id="helpWrap">
+  <div class="helpbox">
+    <button id="helpClose" style="float:right;border:1px solid var(--line);background:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:15px;line-height:1;color:#6b7280">×</button>
+    <h3>怎么用</h3>
+    <ul>
+      <li><b>听题</b>：「▶ 整段」从头播放整段；点原文任意一句，音频立刻跳到那一句；「上一句 / 下一句」逐句移动；每题下面还有「▶ 听该题」，直接跳到该题的答案句。</li>
+      <li><b>变速</b>：0.6×–1.5×，先慢速听清，再回到原速。</li>
+      <li><b>循环本句</b>：一句反复听，直到听清每个词。</li>
+      <li><b>逐句连播</b>：一句读完自动接下一句，适合整段跟读。</li>
+      <li><b>挖空练习</b>：先听 2–3 遍、把题做对，再点「挖空」。关键词变成横线，重新听并口头补全；点横线即可显示答案核对。「换一组」可以换掉一批词，反复练。「隐藏原文」可先盲听。</li>
+      <li><b>题目</b>：点选项即时判对错；点「看答案与解析」可以跳到答案句重听。</li>
+    </ul>
+    <p style="color:#79818f;font-size:13px;margin:12px 0 0">快捷键：空格 播放/暂停，← → 上一句/下一句。</p>
+  </div>
+</div>
+
+<script>const DATA = {"title": "2026 年高考俄语 · 听力精听", "mats": [{"id": 1, "part": 1, "qs": [1], "audio": "audio/m1.mp3", "dur": 7.62, "turns": [{"sp": "А", "ru": "Анто́н, чем ты увлека́ешься?", "zh": "安东，你爱好什么？", "t0": 0.25, "t1": 3.22, "stop": 3.565}, {"sp": "Б", "ru": "Я увлека́юсь моде́лями самолётов.", "zh": "我爱好飞机模型。", "t0": 3.95, "t1": 7.12, "stop": 7.47}], "keys": ["увлекаешься", "моделями", "самолётов"], "questions": [{"n": 1, "q": "Чем увлекается Антон?", "opts": ["Марками.", "Открытками.", "Моделями самолётов."], "ans": 2, "exp": "原文 В2：「Я увлека́юсь моде́лями самолётов.（我爱好飞机模型。）」——直接对应 C。<br>А「邮票」、B「明信片」原文均未出现，属同场词干扰。", "focus": 1}]}, {"id": 2, "part": 1, "qs": [2], "audio": "audio/m2.mp3", "dur": 7.96, "turns": [{"sp": "А", "ru": "Ари́на, кто сто́ит у твое́й маши́ны?", "zh": "阿丽娜，谁站在你车旁边？", "t0": 0.25, "t1": 3.66, "stop": 3.957}, {"sp": "Б", "ru": "Это мой брат, Воло́дя.", "zh": "是我哥哥，沃洛佳。", "t0": 4.51, "t1": 7.46, "stop": 7.81}], "keys": ["машины", "брат", "Володя"], "questions": [{"n": 2, "q": "Кто стоит у машины?", "opts": ["Виктор.", "Володя.", "Максим."], "ans": 1, "exp": "原文 В1：「Это мой брат, Воло́дя.（是我哥哥沃洛佳。）」→ B。<br>А「维克托」与 Ви́тя（材料3）音近，是典型的人名混淆干扰。", "focus": 1}]}, {"id": 3, "part": 1, "qs": [3], "audio": "audio/m3.mp3", "dur": 10.36, "turns": [{"sp": "А", "ru": "Ви́тя, что тебе́ бо́льше всего́ понра́вилось во вре́мя путеше́ствия по Кита́ю?", "zh": "维佳，在中国旅行期间你最喜欢什么？", "t0": 0.25, "t1": 6.22, "stop": 6.57}, {"sp": "Б", "ru": "Архитекту́ра южных городо́в.", "zh": "南方城市的建筑。", "t0": 7.39, "t1": 9.86, "stop": 10.195}], "keys": ["понравилось", "путешествия", "Архитектура", "южных", "городов"], "questions": [{"n": 3, "q": "Что Вите больше всего понравилось во время путешествия по Китаю?", "opts": ["Китайская кухня.", "Природа северного Китая.", "Архитектура южных городов."], "ans": 2, "exp": "原文 В1：「Архитекту́ра южных городо́в.（南方城市的建筑。）」→ C。<br>А、B 都是「中国旅游」语境下合理但不符原文的联想项。", "focus": 1}]}, {"id": 4, "part": 1, "qs": [4], "audio": "audio/m4.mp3", "dur": 7.88, "turns": [{"sp": "А", "ru": "Оле́г, ты зна́ешь, на како́м этаже́ кафе́ «Ле́тний сад»?", "zh": "奥列格，你知道“夏园”咖啡馆在几层吗？", "t0": 0.25, "t1": 5.42, "stop": 5.74}, {"sp": "Б", "ru": "На второ́м этаже́.", "zh": "在二层。", "t0": 5.79, "t1": 7.38, "stop": 7.673}], "keys": ["этаже", "кафе", "втором"], "questions": [{"n": 4, "q": "На каком этаже кафе «Летний сад»?", "opts": ["На втором.", "На третьем.", "На четвёртом."], "ans": 0, "exp": "原文 В1：「На второ́м этаже́.（在二层。）」→ А。<br>B、C 为相邻数字干扰，注意 второ́й / тре́тий / четвёртый 的听辨。", "focus": 1}]}, {"id": 5, "part": 1, "qs": [5], "audio": "audio/m5.mp3", "dur": 15.54, "turns": [{"sp": "А", "ru": "Прости́те, вы выхо́дите на сле́дующей остано́вке?", "zh": "请问，您下一站下车吗？", "t0": 0.25, "t1": 4.64, "stop": 4.952}, {"sp": "Б", "ru": "А ка́кая бу́дет остано́вка?", "zh": "那下一站是哪站？", "t0": 6.09, "t1": 8.42, "stop": 8.704}, {"sp": "А", "ru": "Парк Побе́ды.", "zh": "“胜利公园”。", "t0": 9.87, "t1": 10.94, "stop": 11.29}, {"sp": "Б", "ru": "Нет, я выхожу́ че́рез одну́.", "zh": "不，我隔一站下车。", "t0": 11.93, "t1": 15.04, "stop": 15.378}], "keys": ["выходите", "остановке", "остановка", "Победы", "через", "одну"], "questions": [{"n": 5, "q": "Какая будет следующая остановка?", "opts": ["«Библиотека».", "«Детский мир».", "«Парк Победы»."], "ans": 2, "exp": "原文 А2：「Парк Побе́ды.（“胜利公园”。）」→ C。<br>问的是「下一站」，答句 Б2「Нет, я выхожу́ че́рез одну́.（我隔一站下车）」不是在回答站名，别被它带偏。", "focus": 2}]}, {"id": 6, "part": 2, "qs": [6, 7], "audio": "audio/m6.mp3", "dur": 20.62, "turns": [{"sp": "А", "ru": "Серге́й, куда́ ты идёшь?", "zh": "谢尔盖，你去哪儿？", "t0": 0.25, "t1": 3.14, "stop": 3.469}, {"sp": "Б", "ru": "Иду́ в шко́лу. Ско́ро бу́дет нового́дний ве́чер. На́до к нему́ гото́виться.", "zh": "去学校。快开新年晚会了，得为它做准备。", "t0": 4.21, "t1": 10.74, "stop": 11.015}, {"sp": "А", "ru": "Поняла́. С каки́м но́мером ты бу́дешь выступа́ть?", "zh": "明白了。你第几个节目上场？", "t0": 11.65, "t1": 15.9, "stop": 16.183}, {"sp": "Б", "ru": "Я бу́ду петь наро́дную пе́сню.", "zh": "我要唱一首民歌。", "t0": 17.05, "t1": 20.12, "stop": 20.47}], "keys": ["идёшь", "школу", "новогодний", "номером", "выступать", "народную"], "questions": [{"n": 6, "q": "Куда идёт Сергей?", "opts": ["В клуб.", "В театр.", "В школу."], "ans": 2, "exp": "原文 Б1：「Иду́ в шко́лу.（去学校。）」→ C。<br>后文出现的 новогодоний ве́чер（新年晚会）在学校的礼堂举行，А「俱乐部」是张冠李戴。", "focus": 1}, {"n": 7, "q": "С каким номером он будет выступать?", "opts": ["Он будет петь.", "Он будет танцевать.", "Он будет читать стихи."], "ans": 0, "exp": "原文 Б3：「Я бу́ду петь наро́дную пе́сню.（我要唱一首民歌。）」→ А。<br>题干问「第几个节目」，三个选项却都在说表演形式，注意先听懂语境再做排除。", "focus": 3}]}, {"id": 7, "part": 2, "qs": [8, 9], "audio": "audio/m7.mp3", "dur": 29.64, "turns": [{"sp": "Лена", "ru": "Са́ша, на сле́дующей неде́ле мне испо́лнится 18 лет. Я хочу́ тебя́ пригласи́ть на день рожде́ния.", "zh": "萨沙，下周我就 18 岁了，我想请你来参加生日聚会。", "t0": 0.25, "t1": 9.02, "stop": 9.467}, {"sp": "Саша", "ru": "Спаси́бо, Ле́на. А како́го числа́ бу́дешь отмеча́ть?", "zh": "谢谢，列娜。你哪天过（生日）？", "t0": 9.81, "t1": 15.04, "stop": 15.344}, {"sp": "Лена", "ru": "Шесто́го. Это бу́дет суббо́та.", "zh": "六号，那天是星期六。", "t0": 16.31, "t1": 18.82, "stop": 19.153}, {"sp": "Саша", "ru": "Хорошо́. Во ско́лько к тебе́ прийти́?", "zh": "好。几点到你那儿？", "t0": 19.79, "t1": 22.94, "stop": 23.258}, {"sp": "Лена", "ru": "В семь ве́чера, если смо́жешь.", "zh": "晚上七点，如果你能来的话。", "t0": 24.249, "t1": 26.64, "stop": 26.936}, {"sp": "Саша", "ru": "Приду́ обяза́тельно.", "zh": "我一定来。", "t0": 27.43, "t1": 29.14, "stop": 29.512}], "keys": ["неделе", "исполнится", "пригласить", "рождения", "числа", "отмечать", "Шестого", "суббота", "вечера", "прийти"], "questions": [{"n": 8, "q": "На что приглашает Лена Сашу?", "opts": ["На день рождения.", "На Новый год.", "На новоселье."], "ans": 0, "exp": "原文 Л1：「Я хочу́ тебя́ пригласи́ть на день рожде́ния.（我想请你来参加生日。）」→ А。<br>B「新年」是材料6的话题，跨材料干扰。", "focus": 0}, {"n": 9, "q": "Во сколько нужно прийти к Лене?", "opts": ["В шесть вечера.", "В семь вечера.", "В восемь вечера."], "ans": 1, "exp": "原文 Л3：「В семь ве́чера, если смо́жешь.（晚上七点，如果你能来的话。）」→ B。<br>日期 Шесто́го（六号）与时间 семь（七点）容易混，题干问的是钟点。", "focus": 4}]}, {"id": 8, "part": 2, "qs": [10, 11, 12], "audio": "audio/m8.mp3", "dur": 36.48, "turns": [{"sp": "А", "ru": "Пе́тя, как ты обы́чно прово́дишь свобо́дное вре́мя?", "zh": "彼佳，你平时怎么过空闲时间？", "t0": 0.25, "t1": 4.94, "stop": 5.264}, {"sp": "Петя", "ru": "Ка́ждый день по́сле уро́ков я хожу́ в музыка́льный кружо́к.", "zh": "每天放学后我都去音乐兴趣小组。", "t0": 5.95, "t1": 11.7, "stop": 11.982}, {"sp": "А", "ru": "Что ты де́лаешь в кружке́?", "zh": "你在小组里做什么？", "t0": 12.81, "t1": 15.28, "stop": 15.659}, {"sp": "Петя", "ru": "Учу́сь игра́ть на скри́пке.", "zh": "学拉小提琴。", "t0": 16.13, "t1": 18.76, "stop": 19.11}, {"sp": "А", "ru": "А в выходны́е чем обы́чно занима́ешься?", "zh": "那周末你一般做什么？", "t0": 20.01, "t1": 23.52, "stop": 23.822}, {"sp": "Петя", "ru": "По суббо́там я хожу́ в бассе́йн, а в воскресе́нье ча́сто посеща́ю вы́ставки или игра́ю в баскетбо́л во дворе́.", "zh": "星期六我去游泳池，星期天常去看展览，或者在院子里打篮球。", "t0": 24.71, "t1": 35.98, "stop": 36.28}], "keys": ["проводишь", "свободное", "музыкальный", "кружок", "скрипке", "выходные", "субботам", "бассейн", "воскресенье", "баскетбол"], "questions": [{"n": 10, "q": "В какой кружок ходит Петя после уроков?", "opts": ["В спортивный.", "В музыкальный.", "В литературный."], "ans": 1, "exp": "原文 П1：「Ка́ждый день по́сле уро́ков я хожу́ в музыка́льный кружо́к.（每天放学后我去音乐小组。）」→ B。<br>后文提到 бассе́йн、баскетбо́л（体育类），是「同场不同项」干扰。", "focus": 1}, {"n": 11, "q": "Что он обычно делает по субботам?", "opts": ["Посещает выставки.", "Смотрит фильмы.", "Ходит в бассейн."], "ans": 2, "exp": "原文 П3：「По суббо́там я хожу́ в бассе́йн...（星期六我去游泳池……）」→ C。<br>А「看展览」是 воскресе́нье（星期天）做的事，时间词互换是本题陷阱。", "focus": 5}, {"n": 12, "q": "Где он играет в баскетбол?", "opts": ["Во дворе.", "На стадионе.", "В спортивном зале."], "ans": 0, "exp": "原文 П3：「...или игра́ю в баскетбо́л во дворе́.（……或者在院子里打篮球。）」→ А。<br>B、C 都是打球的常见场地，但原文只说 двор。", "focus": 5}]}, {"id": 9, "part": 2, "qs": [13, 14, 15, 16], "audio": "audio/m9.mp3", "dur": 49.56, "turns": [{"sp": "Женщина", "ru": "Молодо́й челове́к, я хочу́ купи́ть сы́ну костю́м. Како́й вы посове́туете мне взять?", "zh": "小伙子，我想给儿子买一套西装。你看我买哪套好？", "t0": 0.25, "t1": 7.58, "stop": 8.067}, {"sp": "Продавец", "ru": "Скажи́те, пожа́луйста, како́й разме́р у ва́шего сы́на?", "zh": "请问您儿子穿多大号？", "t0": 8.59, "t1": 12.68, "stop": 12.8}, {"sp": "Женщина", "ru": "У него́ со́рок восьмо́й разме́р. Он лю́бит тёмные цвета́.", "zh": "他穿四十八号。他喜欢深色。", "t0": 12.63, "t1": 19.06, "stop": 19.41}, {"sp": "Продавец", "ru": "Вот костю́м со́рок восьмо́го разме́ра, и, по-мо́ему, по цве́ту подхо́дит.", "zh": "这套就是四十八号的，我觉得颜色也合适。", "t0": 19.989, "t1": 26.46, "stop": 27.033}, {"sp": "Женщина", "ru": "А како́й га́лстук подойдёт к этому костю́му?", "zh": "配这套西装什么领带合适？", "t0": 28.21, "t1": 32.2, "stop": 32.511}, {"sp": "Продавец", "ru": "Сове́тую взять вам кра́сный га́лстук. Бу́дет вы́глядеть очень краси́во.", "zh": "建议您买红色的领带，会很好看。", "t0": 33.19, "t1": 38.86, "stop": 39.21}, {"sp": "Женщина", "ru": "Хорошо́. Я беру́ этот костю́м и кра́сный га́лстук.", "zh": "好，我就要这套西装和这条红领带。", "t0": 39.71, "t1": 44.62, "stop": 44.925}, {"sp": "Продавец", "ru": "С вас три́дцать пять ты́сяч рубле́й.", "zh": "一共三万五千卢布。", "t0": 45.99, "t1": 49.06, "stop": 49.39}], "keys": ["посоветуете", "размер", "сорок", "восьмой", "тёмные", "костюм", "галстук", "красный", "тысяч", "рублей"], "questions": [{"n": 13, "q": "Что женщина хочет купить сыну?", "opts": ["Плащ.", "Свитер.", "Костюм."], "ans": 2, "exp": "原文 Ж1：「...я хочу́ купи́ть сы́ну костю́м.（我想给儿子买套西装。）」→ C。<br>А「风衣」、B「毛衣」与 костю́м 同属服装类，只靠首句抓词就能定答案。", "focus": 0}, {"n": 14, "q": "Какой размер у сына?", "opts": ["46 размер.", "48 размер.", "50 размер."], "ans": 1, "exp": "原文 Ж2：「У него́ со́рок восьмо́й разме́р.（他穿四十八号。）」→ B。<br>俄语号码是合成数词，со́рок восьмо́й = 48，要练熟 40–50 段的听辨。", "focus": 2}, {"n": 15, "q": "Какого цвета галстук решила взять женщина?", "opts": ["Белого цвета.", "Синего цвета.", "Красного цвета."], "ans": 2, "exp": "原文 Ж4：「Я беру́ этот костю́м и кра́сный га́лстук.（我就要这套西装和红领带。）」→ C。<br>售货员 П3 的 сове́тую взять кра́сный га́лстук 已给出提示，最后顾客自己确认购买。", "focus": 6}, {"n": 16, "q": "Сколько она должна заплатить?", "opts": ["31 тысячу рублей.", "33 тысячи рублей.", "35 тысяч рублей."], "ans": 2, "exp": "原文 П4：「С вас три́дцать пять ты́сяч рубле́й.（一共三万五千卢布。）」→ C。<br>три́дцать пять = 35，А、B 是 31/33，靠数词听辨排除。", "focus": 7}]}, {"id": 10, "part": 2, "qs": [17, 18, 19, 20], "audio": "audio/m10.mp3", "dur": 78.86, "turns": [{"sp": null, "ru": "Большу́ю чёрную соба́ку зва́ли Ша́рик.", "zh": "大家把这只黑色的大狗叫作“沙里克”。", "t0": 0.25, "t1": 3.7, "stop": 4.011}, {"sp": null, "ru": "Два ма́льчика, Ко́ля и Ва́ня, нашли́ Ша́рика на улице. Его́ нога́ была́ ра́нена.", "zh": "两个男孩——科利亚和万尼亚——在街上发现了沙里克。它的腿受了伤。", "t0": 4.59, "t1": 13.1, "stop": 13.408}, {"sp": null, "ru": "Ко́ля и Ва́ня вме́сте уха́живали за ним, и ка́ждому хоте́лось стать его́ еди́нственным хозя́ином.", "zh": "科利亚和万尼亚一起照顾它，而每个人都想成为它唯一的主人。", "t0": 13.65, "t1": 22.54, "stop": 22.89}, {"sp": null, "ru": "Но кто хозя́ин Ша́рика, они́ не могли́ реши́ть.", "zh": "但谁是沙里克的主人，他们一直定不下来。", "t0": 23.17, "t1": 27.56, "stop": 27.857}, {"sp": null, "ru": "Одна́жды они́ шли ле́сом. Ша́рик бежа́л впереди́.", "zh": "有一次他们从树林里走，沙里克跑在前面。", "t0": 28.67, "t1": 34.0, "stop": 34.299}, {"sp": null, "ru": "Ма́льчики горячо́ спо́рили.", "zh": "男孩们激烈地争执着。", "t0": 35.43, "t1": 37.14, "stop": 37.465}, {"sp": null, "ru": "Ва́ня сказа́л, что он пе́рвый уви́дел Ша́рика на улице.", "zh": "万尼亚说，是他第一个在街上看见沙里克的。", "t0": 37.99, "t1": 43.46, "stop": 43.74}, {"sp": null, "ru": "А Ко́ля сказа́л, что он приноси́л Ша́рику еду́ и лека́рства.", "zh": "而科利亚说，是他给沙里克送吃的、送药的。", "t0": 44.33, "t1": 49.48, "stop": 49.767}, {"sp": null, "ru": "Вдруг Ша́рика окружи́ли огро́мные злы́е соба́ки.", "zh": "突然，一群凶猛的大狗围住了沙里克。", "t0": 50.73, "t1": 55.34, "stop": 55.927}, {"sp": null, "ru": "Ва́ня бистро́ побежа́л наза́д.", "zh": "万尼亚飞快地往回跑。", "t0": 56.89, "t1": 59.32, "stop": 59.695}, {"sp": null, "ru": "А Ко́ля взял па́лку и побежа́л на по́мощь Ша́рику.", "zh": "而科利亚抄起一根棍子，跑去救沙里克。", "t0": 60.09, "t1": 65.12, "stop": 65.417}, {"sp": null, "ru": "Де́душка Фёдор уви́дел всё это и закрича́л: «Чья соба́ка?»", "zh": "费奥多尔爷爷看到这一切，喊道：“这是谁的狗？”", "t0": 65.97, "t1": 72.42, "stop": 72.77}, {"sp": null, "ru": "Ко́ля отве́тил, что это его́ соба́ка.", "zh": "科利亚回答：是他的狗。", "t0": 73.01, "t1": 75.88, "stop": 76.179}, {"sp": null, "ru": "А Ва́ня молча́л.", "zh": "而万尼亚一言不发。", "t0": 76.55, "t1": 78.36, "stop": 78.71}], "keys": ["собаку", "нашли", "улице", "ранена", "ухаживали", "хозяином", "решить", "лесом", "впереди", "спорили", "первый", "приносил", "лекарства", "окружили", "собаки", "побежал", "палку", "помощь", "закричал", "ответил", "молчал"], "questions": [{"n": 17, "q": "Где мальчики нашли Шарика?", "opts": ["В лесу.", "В парке.", "На улице."], "ans": 2, "exp": "原文：「...нашли́ Ша́рика на улице.（……在街上发现了沙里克。）」→ C。<br>лес（树林）在第 5 句「Одна́жды они́ шли ле́сом」才出现，是先后地点混淆。", "focus": 1}, {"n": 18, "q": "Что они не могли решить?", "opts": ["Кто должен быть хозяином собаки.", "Как нужно ухаживать за собакой.", "Какое имя лучше дать собаке."], "ans": 0, "exp": "原文：「Но кто хозя́ин Ша́рика, они́ не могли́ реши́ть.（但谁是沙里克的主人，他们定不下来。）」→ А。<br>B「怎么照顾」是他们一起在做的事，C「起名字」原文未提。", "focus": 3}, {"n": 19, "q": "Кто вдруг окружил Шарика?", "opts": ["Волки.", "Собаки.", "Медведи."], "ans": 1, "exp": "原文：「Вдруг Ша́рика окружи́ли огро́мные злы́е соба́ки.（突然一群凶猛的大狗围住了沙里克。）」→ B。<br>А「狼」C「熊」都是森林场景的联想干扰，原文只出现 соба́ки。", "focus": 8}, {"n": 20, "q": "Кто защитил Шарика?", "opts": ["Коля.", "Ваня.", "Дедушка Фёдор."], "ans": 0, "exp": "原文：「Ва́ня бистро́ побежа́л наза́д. А Ко́ля взял па́лку и побежа́л на по́мощь Ша́рику.」→ А。<br>Ва́ня 是跑开的人，爷爷只是喊话（Чья соба́ка?），两人都不算「保护」。", "focus": 10}]}]};</script>
+<script>
+/* ================= 基础 ================= */
+const $ = s => document.querySelector(s);
+const LETTER = ['А','В','С'];
+const STRESS = /\u0301/g;
+const STOP = new Set(['этот','этого','этому','этом','очень','если','когда','теперь','здесь','потом',
+  'только','можно','нужно','тоже','также','будет','будут','было','были','есть','меня','тебя','себя',
+  'него','неё','них','нами','вами','всё','все','это','как','что','чем','кто','где','там','тут','уже',
+  'ещё','для','при','без','над','под','про','через','между','после','перед','около','почти']);
+
+const state = {
+  mi:0, ti:0, rate:1, loop:false, seq:false,
+  showText:true, showZh:false, showStress:true,
+  blank:false, seed:7, blankSet:new Set(), revealed:new Set(),
+  answered:{}
+};
+try{ state.answered = JSON.parse(localStorage.getItem('ru2026-listen')||'{}') || {}; }catch(e){ state.answered = {}; }
+function saveAns(){ try{ localStorage.setItem('ru2026-listen', JSON.stringify(state.answered)); }catch(e){} }
+
+const mat = () => DATA.mats[state.mi];
+const stress = s => state.showStress ? s : s.replace(STRESS,'');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function fmt(t){ t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+/* ================= 音频 ================= */
+const audio = new Audio();
+audio.preload = 'auto';
+let stopAt = null, seqTimer = null;
+
+function loadAudio(){
+  audio.pause();
+  audio.src = mat().audio;
+  audio.playbackRate = state.rate;
+  stopAt = null;
+  clearTimeout(seqTimer);
+  paintProgress(0);
+  setPlayIcon(false);
+  audio.onloadedmetadata = ()=>{ const el = $('#tot'); if(el && isFinite(audio.duration)) el.textContent = fmt(audio.duration); };
+}
+function playTurn(i, autoplay=true){
+  const m = mat();
+  if(i<0 || i>=m.turns.length) return;
+  state.ti = i;
+  const t = m.turns[i];
+  clearTimeout(seqTimer);
+  audio.currentTime = t.t0;
+  stopAt = t.stop;
+  if(autoplay) audio.play().catch(()=>{});
+  markActive();
+}
+function togglePlay(){
+  if(audio.paused){
+    if(stopAt === null || audio.currentTime >= stopAt) playTurn(state.ti);
+    else audio.play().catch(()=>{});
+  } else audio.pause();
+}
+function paintProgress(t){
+  const d = mat().dur || 0.001;
+  $('#fill').style.width = Math.min(100, t/d*100) + '%';
+  $('#cur').textContent = fmt(t);
+}
+function setPlayIcon(p){
+  const b = $('#playBtn'); if(b) b.textContent = p ? '❚❚' : '▶';
+}
+function markActive(){
+  document.querySelectorAll('.line').forEach((el,i)=>el.classList.toggle('active', i===state.ti));
+}
+function handleStop(){
+  if(state.loop){ audio.currentTime = mat().turns[state.ti].t0; audio.play().catch(()=>{}); return; }
+  if(state.seq && state.ti < mat().turns.length-1){
+    audio.pause();
+    const nx = state.ti + 1;
+    seqTimer = setTimeout(()=>playTurn(nx), 380);
+    return;
+  }
+  audio.pause();
+}
+function loop(){
+  const t = audio.currentTime;
+  paintProgress(t);
+  if(!audio.paused){
+    let k = 0;
+    for(let i=0;i<mat().turns.length;i++) if(t + 0.02 >= mat().turns[i].t0) k = i;
+    if(k !== state.ti){ state.ti = k; markActive(); }
+    if(stopAt !== null && t >= stopAt) handleStop();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ================= 侧栏 ================= */
+function renderSide(){
+  const parts = [1,2];
+  let h = '';
+  parts.forEach(p=>{
+    h += '<h4>' + (p===1?'第一节　短对话':'第二节　对话与独白') + '</h4>';
+    DATA.mats.filter(m=>m.part===p).forEach((m,idx)=>{
+      const gi = DATA.mats.indexOf(m);
+      const qs = m.qs.length>1 ? m.qs[0]+'–'+m.qs[m.qs.length-1] : ''+m.qs[0];
+      const done = m.qs.every(q=>state.answered[q]!==undefined);
+      h += '<button class="navitem'+(gi===state.mi?' on':'')+'" data-m="'+gi+'">'
+        + '<i class="dot'+(done?' done':'')+'"></i><b>材料 '+m.id+'</b><span>第 '+qs+' 题</span></button>';
+    });
+  });
+  $('#side').innerHTML = h;
+  $('#side').querySelectorAll('.navitem').forEach(b=>{
+    b.onclick = ()=>{ state.mi = +b.dataset.m; buildStage(); renderSide(); window.scrollTo({top:0,behavior:'smooth'}); };
+  });
+  const n = Object.keys(state.answered).length;
+  $('#progPill').textContent = '已完成 ' + n + ' / 20';
+}
+
+/* ================= 主区 ================= */
+let stageBuilt = false;
+function buildStage(){
+  const m = mat();
+  stageBuilt = false;
+  state.ti = 0;
+  state.blankSet = new Set();
+  state.revealed = new Set();
+  const qHtml = m.questions.map(q=>{
+    const picked = state.answered[q.n];
+    const opts = q.opts.map((o,i)=>{
+      let cls = 'opt';
+      if(picked !== undefined){
+        if(i === q.ans) cls += ' ok';
+        else if(i === picked) cls += ' bad';
+        else cls += ' dim';
+      }
+      return '<button class="'+cls+'" data-q="'+q.n+'" data-i="'+i+'"><i>'+LETTER[i]+'</i><span>'+esc(o)+'</span></button>';
+    }).join('');
+    const showExp = picked !== undefined;
+    return '<div class="qbox" id="q'+q.n+'">'
+      + '<div class="qt"><b>'+q.n+'.</b>'+esc(q.q)+'</div>'
+      + '<div class="opts">'+opts+'</div>'
+      + '<div class="qx"><button class="lnk playQ" data-t="'+q.focus+'">▶ 听该题</button>'
+      + '<button class="lnk ansBtn" data-q="'+q.n+'">'+(showExp?'收起解析':'看答案与解析')+'</button>'
+      + '<span class="verd'+(picked===undefined?'':(picked===q.ans?' ok':' bad'))+'">'+verdText(picked,q.ans)+'</span></div>'
+      + '<div class="exp" id="exp'+q.n+'"'+(showExp?'':' hidden')+'>'+q.exp
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  const ticks = m.turns.map(t=>'<i class="tk" style="left:'+Math.min(99.5,t.t0/m.dur*100)+'%"></i>').join('');
+  const rates = [0.6,0.8,1,1.2,1.5].map(r=>'<button class="rate'+(Math.abs(r-state.rate)<.01?' on':'')+'" data-r="'+r+'">'+r+'×</button>').join('');
+
+  $('#stage').innerHTML =
+    '<section class="card">'
+    + '<div class="mhead"><span class="tag">'+(m.part===1?'第一节':'第二节')+'</span>'
+    + '<h2>材料 '+m.id+'</h2><span class="hint">'+(m.part===1?'短对话 · 读两遍':'对话/独白 · 读两遍')+'，此处取第一遍</span></div>'
+    + '<div class="qwrap'+(m.questions.length>1?' two':' one')+'">' + qHtml + '</div>'
+    + '<div class="tb">'
+    +   '<span class="ttl">原文</span>'
+    +   '<button class="sw'+(state.showText?' on':'')+'" id="swText"><span class="k"></span>显示原文</button>'
+    +   '<button class="sw'+(state.showZh?' on':'')+'" id="swZh"><span class="k"></span>中文</button>'
+    +   '<button class="sw'+(state.showStress?' on':'')+'" id="swStress"><span class="k"></span>重音</button>'
+    +   '<span class="sep"></span>'
+    +   '<button class="sw'+(state.blank?' on':'')+'" id="swBlank"><span class="k"></span>挖空练习</button>'
+    +   '<button class="sw" id="reBlank">换一组</button>'
+    +   '<button class="sw" id="showAll">显示答案</button>'
+    +   '<span class="cnt" id="blankCnt"></span>'
+    + '</div>'
+    + '<div class="text" id="text"></div>'
+    + '</section>';
+
+  const playerHtml = '<div class="inner"><div class="player" id="player">'
+    +   '<div class="prow">'
+    +     '<button class="playbtn" id="playBtn">▶</button>'
+    +     '<div class="prog" id="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="ticks" id="ticks">'+ticks+'</div></div>'
+    +     '<div class="time"><span id="cur">0:00</span> / <span id="tot">'+fmt(m.dur)+'</span></div>'
+    +   '</div>'
+    +   '<div class="prow2">'
+    +     '<button id="allBtn">▶ 整段</button><button id="prevBtn">← 上一句</button><button id="nextBtn">下一句 →</button>'
+    +     '<label class="chk'+(state.loop?' on':'')+'" id="loopLbl"><input type="checkbox" id="loopChk"'+(state.loop?' checked':'')+'> 循环本句</label>'
+    +     '<label class="chk'+(state.seq?' on':'')+'" id="seqLbl"><input type="checkbox" id="seqChk"'+(state.seq?' checked':'')+'> 逐句连播</label>'
+    +     '<div class="rates"><em>速度</em>'+rates+'</div>'
+    +   '</div>'
+    + '</div></div>';
+  $('#bar').innerHTML = playerHtml;
+  syncTop();
+
+  // 原文行
+  const text = $('#text');
+  text.innerHTML = m.turns.map((t,i)=>{
+    const sp = t.sp ? '<span class="sp">— '+esc(t.sp)+'：</span>' : '';
+    return '<div class="line'+(t.sp?'':' mono')+'" data-i="'+i+'">'+sp
+      + '<span class="ru"></span><span class="zh"></span></div>';
+  }).join('');
+  text.querySelectorAll('.line').forEach(el=>{
+    el.onclick = ()=>playTurn(+el.dataset.i);
+  });
+
+  // 播放器事件
+  $('#playBtn').onclick = togglePlay;
+  $('#allBtn').onclick = ()=>{ audio.currentTime = 0; stopAt = null; state.ti = 0; markActive(); audio.play().catch(()=>{}); };
+  $('#prevBtn').onclick = ()=>playTurn(Math.max(0,state.ti-1));
+  $('#nextBtn').onclick = ()=>playTurn(Math.min(mat().turns.length-1,state.ti+1));
+  $('#loopChk').onchange = e=>{ state.loop = e.target.checked; $('#loopLbl').classList.toggle('on',state.loop); };
+  $('#seqChk').onchange = e=>{ state.seq = e.target.checked; $('#seqLbl').classList.toggle('on',state.seq); };
+  document.querySelectorAll('.rate').forEach(b=>{
+    b.onclick = ()=>{
+      state.rate = +b.dataset.r;
+      audio.playbackRate = state.rate;
+      document.querySelectorAll('.rate').forEach(x=>x.classList.toggle('on', x===b));
+    };
+  });
+  $('#prog').onclick = e=>{
+    if(!isFinite(audio.duration) || audio.duration === 0) return;
+    const r = $('#prog').getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (e.clientX - r.left)/r.width));
+    const t = p * mat().dur;
+    audio.currentTime = t;
+    stopAt = null;
+    let k = 0; mat().turns.forEach((x,i)=>{ if(t + .02 >= x.t0) k = i; });
+    state.ti = k; markActive(); paintProgress(t);
+  };
+
+  // 开关
+  $('#swText').onclick = ()=>{ state.showText = !state.showText; $('#swText').classList.toggle('on',state.showText); paintText(); };
+  $('#swZh').onclick = ()=>{ state.showZh = !state.showZh; $('#swZh').classList.toggle('on',state.showZh); paintText(); };
+  $('#swStress').onclick = ()=>{ state.showStress = !state.showStress; $('#swStress').classList.toggle('on',state.showStress); paintText(); };
+  $('#swBlank').onclick = ()=>{
+    state.blank = !state.blank;
+    $('#swBlank').classList.toggle('on',state.blank);
+    if(state.blank){ if(!state.blankSet.size || state.blankMat !== state.mi) computeBlanks(); }
+    paintText();
+  };
+  $('#reBlank').onclick = ()=>{
+    state.seed = Math.floor(Math.random()*99999)+1;
+    state.revealed.clear(); computeBlanks();
+    if(!state.blank){ state.blank = true; $('#swBlank').classList.add('on'); }
+    paintText();
+  };
+  $('#showAll').onclick = ()=>{
+    if(!state.blank){ state.blank = true; $('#swBlank').classList.add('on'); if(!state.blankSet.size) computeBlanks(); }
+    state.blankSet.forEach(k=>state.revealed.add(k));
+    paintText();
+  };
+
+  // 选项
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.onclick = ()=>{
+      const qn = +b.dataset.q, i = +b.dataset.i;
+      state.answered[qn] = i; saveAns();
+      const q = mat().questions.find(x=>x.n===qn);
+      const box = $('#q'+qn);
+      box.querySelectorAll('.opt').forEach((el,j)=>{
+        el.classList.remove('ok','bad','dim');
+        if(j === q.ans) el.classList.add('ok');
+        else if(j === i) el.classList.add('bad');
+        else el.classList.add('dim');
+      });
+      const v = box.querySelector('.verd');
+      v.textContent = verdText(i,q.ans);
+      v.className = 'verd ' + (i===q.ans?'ok':'bad');
+      const exp = $('#exp'+qn); exp.hidden = false;
+      box.querySelector('.ansBtn').textContent = '收起解析';
+      renderSide();
+    };
+  });
+  document.querySelectorAll('.ansBtn').forEach(b=>{
+    b.onclick = ()=>{
+      const exp = $('#exp'+b.dataset.q);
+      exp.hidden = !exp.hidden;
+      b.textContent = exp.hidden ? '看答案与解析' : '收起解析';
+    };
+  });
+  document.querySelectorAll('.goBtn, .playQ').forEach(b=>{
+    b.onclick = ()=>playTurn(+b.dataset.t);
+  });
+
+  // 挖空点击
+  $('#text').addEventListener('click', e=>{
+    const blk = e.target.closest('.blk');
+    if(!blk) return;
+    e.stopPropagation();
+    const k = blk.dataset.k;
+    if(state.revealed.has(k)) state.revealed.delete(k); else state.revealed.add(k);
+    blk.classList.toggle('on');
+    updateBlankCnt();
+  }, true);
+
+  paintText();
+  loadAudio();
+  markActive();
+}
+
+function verdText(picked, ans){
+  if(picked === undefined) return '';
+  return picked === ans ? '✓ 答对了' : '✗ 再听一遍';
+}
+
+/* ---------- 挖空 ---------- */
+function tok_has_hyphen(w){ return w.indexOf('-') >= 0; }
+function computeBlanks(){
+  const rnd = mulberry32(state.seed);
+  const m = mat();
+  const set = new Set();
+  m.turns.forEach((t,i)=>{
+    const toks = t.ru.split(/(\s+)/);
+    const cands = [];
+    toks.forEach((w,j)=>{
+      const p = parseTok(w);
+      if(!p) return;
+      const clean = p.word.replace(STRESS,'').toLowerCase();
+      if(clean.length < 4 || STOP.has(clean) || tok_has_hyphen(w)) return;
+      const key = m.keys.indexOf(clean) >= 0 ? 2.6 : 0;
+      cands.push({ j, score: key + clean.length*0.1 + rnd()*1.7 });
+    });
+    cands.sort((a,b)=>b.score-a.score);
+    const k = Math.max(1, Math.min(cands.length, Math.round(cands.length*0.45)));
+    cands.slice(0,k).forEach(c=>set.add(i+':'+c.j));
+  });
+  state.blankSet = set;
+  state.blankMat = state.mi;
+  state.revealed.clear();
+}
+function parseTok(tok){
+  const m = tok.match(/^([^A-Za-z\u0400-\u04FF]*)([\u0400-\u04FF\u0301]+)([^A-Za-z\u0400-\u04FF]*)$/);
+  return m ? { pre:m[1], word:m[2], post:m[3] } : null;
+}
+function blankify(ru, i){
+  const toks = ru.split(/(\s+)/);
+  return toks.map((tok,j)=>{
+    if(/^\s*$/.test(tok)) return tok;
+    if(!state.blankSet.has(i+':'+j)) return esc(tok);
+    const p = parseTok(tok);
+    if(!p) return esc(tok);
+    const letters = p.word.replace(STRESS,'').length;
+    const w = Math.max(1.8, Math.min(5.2, letters*0.45 + 0.2)).toFixed(2)+'em';
+    const on = state.revealed.has(i+':'+j) ? ' on' : '';
+    return esc(p.pre) + '<span class="bw"><span class="blk'+on+'" data-k="'+i+':'+j+'" style="--w:'+w+'"><i></i><b>'+esc(p.word)+'</b></span>' + esc(p.post) + '</span>';
+  }).join('');
+}
+function updateBlankCnt(){
+  if(!state.blank){ const el = $('#blankCnt'); if(el) el.textContent = ''; return; }
+  const total = state.blankSet.size, got = state.revealed.size;
+  $('#blankCnt').textContent = total ? ('共 '+total+' 空 · 已填 '+got) : '';
+}
+function paintText(){
+  const m = mat();
+  const text = $('#text');
+  if(!state.showText){
+    text.innerHTML = '<div class="masked">原文已隐藏 —— 先盲听，听懂大意再点「显示原文」</div>';
+    $('#blankCnt').textContent = '';
+    return;
+  }
+  if(state.blank && (state.blankMat !== state.mi || !state.blankSet.size)) computeBlanks();
+  text.innerHTML = m.turns.map((t,i)=>{
+    const sp = t.sp ? '<span class="sp">— '+esc(t.sp)+'：</span>' : '';
+    const ru = state.blank ? blankify(stress(t.ru), i) : esc(stress(t.ru));
+    return '<div class="line'+(t.sp?'':' mono')+'" data-i="'+i+'">'+sp
+      + '<span class="ru">'+ru+'</span>'
+      + '<span class="zh"'+(state.showZh?'':' style="display:none"')+'>'+esc(t.zh)+'</span></div>';
+  }).join('');
+  text.querySelectorAll('.line').forEach(el=>{
+    el.onclick = ()=>playTurn(+el.dataset.i);
+  });
+  markActive();
+  updateBlankCnt();
+}
+
+/* ---------- 快捷键 ---------- */
+document.addEventListener('keydown', e=>{
+  const tg = (e.target.tagName||'').toUpperCase();
+  if(tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+  if(e.code === 'Space'){ if(tg === 'BUTTON' || tg === 'LABEL') return; e.preventDefault(); togglePlay(); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); playTurn(Math.max(0,state.ti-1)); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); playTurn(Math.min(mat().turns.length-1,state.ti+1)); }
+  else if(e.key === 'Escape'){ $('#helpWrap').classList.remove('on'); }
+});
+
+/* ---------- 说明 ---------- */
+$('#helpBtn').onclick = ()=>$('#helpWrap').classList.toggle('on');
+$('#helpWrap').onclick = e=>{ if(e.target.id === 'helpWrap') e.currentTarget.classList.remove('on'); };
+$('#helpClose').onclick = ()=>$('#helpWrap').classList.remove('on');
+
+/* ---------- 启动 ---------- */
+function syncTop(){
+  const st = document.documentElement.style;
+  st.setProperty('--top', $('.top').offsetHeight + 'px');
+  const bar = $('#bar');
+  st.setProperty('--barh', (bar && bar.offsetHeight ? bar.offsetHeight : 0) + 'px');
+}
+window.addEventListener('resize', syncTop); syncTop();
+
+audio.onplay = ()=>setPlayIcon(true);
+audio.onpause = ()=>setPlayIcon(false);
+audio.onended = ()=>{ setPlayIcon(false); };
+
+renderSide();
+buildStage();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
